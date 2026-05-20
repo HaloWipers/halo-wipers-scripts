@@ -15,8 +15,12 @@
   }
  
   function selText(s) {
-    if (!s || s.selectedIndex < 0 || !s.options[s.selectedIndex]) return '';
-    return (s.options[s.selectedIndex].text || '').trim();
+    if (!s) return '';
+    if (s.tagName === 'SELECT') {
+      if (s.selectedIndex < 0 || !s.options[s.selectedIndex]) return '';
+      return (s.options[s.selectedIndex].text || '').trim();
+    }
+    return (s.textContent || '').trim();
   }
  
   function isPlaceholder(t) { return !t || /^select /i.test(t); }
